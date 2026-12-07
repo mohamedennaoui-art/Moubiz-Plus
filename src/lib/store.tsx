@@ -133,7 +133,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
           const { error: insertError } = await supabase.from("user_data").upsert(
             {
               user_id: userId,
-              data: next as unknown as Json,
+              data: next as unknown as NonNullable<Json>,
               updated_at: new Date().toISOString(),
             },
             { onConflict: "user_id" },
@@ -213,7 +213,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
               .upsert(
                 {
                   user_id: userId,
-                  data: next as unknown as Json,
+                  data: next as unknown as NonNullable<Json>,
                   updated_at: new Date().toISOString(),
                 },
                 { onConflict: "user_id" },
