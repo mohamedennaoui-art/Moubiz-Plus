@@ -56,7 +56,7 @@ Business data has no other path: the app reads and writes it only through the si
 
 ## Confirmations
 - **Empty search path:** yes, it is safer. With `search_path = ''`, nobody can slip in a same-named table or function that the check would pick up by mistake. Every name is written in full. The same hardening is applied to `has_role`.
-- **The 16 other accounts:** not deleted, banned, edited or signed out by any database change. Their 11 `user_data` rows (13 rows minus the two authorized accounts' rows, if both have one) are not read or written. They only lose access.
+- **The 16 other accounts:** not deleted, banned, edited or signed out by any database change. Their 11 `user_data` rows (of 13; the two authorized accounts have one each) are not read or written. They only lose access.
 - **Both authorized accounts:** full normal use of every page with their own data. Only moubizplus@gmail.com keeps the existing admin role; no role is added or removed.
 - **Turning off sign-ups:** it only blocks creating new accounts. Existing accounts, passwords, confirmations, sign-in and session refresh keep working. I will verify it with the owner's sign-in after the change.
 
