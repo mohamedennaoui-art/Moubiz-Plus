@@ -14,6 +14,19 @@ export type Database = {
   }
   public: {
     Tables: {
+      allowed_emails: {
+        Row: {
+          email: string
+        }
+        ComputedFields: never
+        Insert: {
+          email: string
+        }
+        Update: {
+          email?: string
+        }
+        Relationships: []
+      }
       user_data: {
         Row: {
           created_at: string
@@ -67,6 +80,7 @@ export type Database = {
         }
         Returns: boolean
       }
+      is_allowed_user: { Args: Record<PropertyKey, never>; Returns: boolean }
     }
     Enums: {
       app_role: "admin" | "user"

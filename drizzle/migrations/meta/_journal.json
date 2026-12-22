@@ -8,6 +8,13 @@
       "when": 1791274861187,
       "tag": "0000_migration",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797955860712,
+      "tag": "0001_restrict_private_application_access",
+      "breakpoints": true
     }
   ]
 }
