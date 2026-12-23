@@ -15,6 +15,13 @@
       "when": 1797955860712,
       "tag": "0001_restrict_private_application_access",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798019757738,
+      "tag": "0002_verify_private_access_and_guard_role_rpc",
+      "breakpoints": true
     }
   ]
 }

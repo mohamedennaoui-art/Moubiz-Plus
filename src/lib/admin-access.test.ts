@@ -32,8 +32,8 @@ describe("server-side administration authorization", () => {
   });
   it("does not grant an administrator role to a normal user", async () => {
     const status = getAdminStatus as unknown as (input: { context: typeof context }) => Promise<{ isAdmin: boolean }>;
-    expect(await status({ context })).toEqual({ isAdmin: false });
-    expect(context.supabase.rpc).toHaveBeenCalledWith("has_role", { _user_id: "normal-user", _role: "admin" });
+    await expect(status({ context })).rejects.toMatchObject({ status: 403 });
+    expect(context.supabase.rpc).toHaveBeenCalledWith("is_allowed_user");
   });
   it("rejects a normal user before loading the privileged user list", async () => {
     const list = listUsers as unknown as (input: { context: typeof context }) => Promise<unknown>;
@@ -41,6 +41,7 @@ describe("server-side administration authorization", () => {
     expect(listPrivileged).not.toHaveBeenCalled();
   });
   it("allows a role verified as admin by the database", async () => {
+    context.supabase.auth.getUser.mockResolvedValue({ data: { user: { id: "normal-user", email: "moubizplus@gmail.com", email_confirmed_at: "2026-01-01" } }, error: null });
     context.supabase.rpc.mockResolvedValue({ data: true, error: null });
     const list = listUsers as unknown as (input: { context: typeof context }) => Promise<unknown>;
     await expect(list({ context })).resolves.toEqual({ users: [] });
@@ -58,6 +59,13 @@ describe("server-side administration authorization", () => {
     await expect(list({ context })).rejects.toMatchObject({ status: 403 });
     expect(context.supabase.rpc).not.toHaveBeenCalled();
     expect(listPrivileged).not.toHaveBeenCalled();
+  });
+  it("does not give the second authorized account admin access", async () => {
+    context.supabase.auth.getUser.mockResolvedValue({ data: { user: { id: "normal-user", email: "mohamed.ennaoui@gmail.com", email_confirmed_at: "2026-01-01" } }, error: null });
+    context.supabase.rpc.mockResolvedValue({ data: true, error: null });
+    const status = getAdminStatus as unknown as (input: { context: typeof context }) => Promise<{ isAdmin: boolean }>;
+    expect(await status({ context })).toEqual({ isAdmin: false });
+    expect(context.supabase.rpc).not.toHaveBeenCalledWith("has_role", expect.anything());
   });
   it("redirects non-admins before rendering the administration page", async () => {
     const status = vi.spyOn(await import("./admin.functions"), "getAdminStatus");

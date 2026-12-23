@@ -3,10 +3,10 @@ vi.mock("@tanstack/react-router", () => ({ createFileRoute: () => (options: unkn
 vi.mock("@/components/AppShell", () => ({ AppShell: () => null }));
 vi.mock("@/integrations/supabase/client", () => ({ supabase: {} }));
 import { Route } from "../routes/auth";
-const entry = Route as unknown as { validateSearch: (search: Record<string, unknown>) => { mode?: "signup"; redirect?: string } };
+const entry = Route as unknown as { validateSearch: (search: Record<string, unknown>) => { access?: "denied"; redirect?: string } };
 describe("homepage account entry", () => {
-  it("opens the existing signup form and retains the dashboard destination", () => {
-    expect(entry.validateSearch({ mode: "signup", redirect: "/dashboard" })).toEqual({ mode: "signup", redirect: "/dashboard" });
+  it("ignores legacy signup mode and retains the dashboard destination", () => {
+    expect(entry.validateSearch({ mode: "signup", redirect: "/dashboard" })).toEqual({ redirect: "/dashboard" });
   });
   it("keeps sign-in as the default entry", () => {
     expect(entry.validateSearch({})).toEqual({});

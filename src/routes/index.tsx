@@ -48,7 +48,7 @@ function HomePage() {
   }, []);
   const openAccount = () => {
     if (signedIn) void navigate({ to: "/dashboard" });
-    else void navigate({ to: "/auth", search: { mode: "signup", redirect: "/dashboard" } });
+    else void navigate({ to: "/auth", search: { redirect: "/dashboard" } });
   };
   return (
     <div className="bg-background text-foreground">
@@ -76,7 +76,7 @@ function HomePage() {
               <h1 className="text-4xl font-extrabold leading-tight text-primary sm:text-5xl">{copy.brand}</h1>
               <p className="mt-6 max-w-md text-lg leading-relaxed text-foreground">{copy.description}</p>
               <div className="mt-8 flex flex-wrap items-center gap-5">
-                <Button onClick={openAccount} className="gap-3 rounded-lg px-6">{signedIn ? copy.space : copy.signup}<span aria-hidden="true">{lang === "ar" ? "←" : "→"}</span></Button>
+                <Button onClick={openAccount} className="gap-3 rounded-lg px-6">{signedIn ? copy.space : copy.login}<span aria-hidden="true">{lang === "ar" ? "←" : "→"}</span></Button>
                 {!signedIn && <Link to="/auth" search={{ redirect: "/dashboard" }} className="text-sm font-semibold text-primary underline underline-offset-4">{copy.login}</Link>}
               </div>
             </div>
@@ -97,7 +97,7 @@ function HomePage() {
       <footer className="border-t border-border bg-page">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-5 px-5 py-7 sm:px-8">
           <div><p className="font-bold text-primary">{copy.brand}</p><p className="mt-1 text-sm text-muted-foreground">{copy.footer}</p></div>
-          <Button variant="outline" onClick={openAccount} className="rounded-lg">{signedIn ? copy.space : copy.signup}</Button>
+          <Button variant="outline" onClick={openAccount} className="rounded-lg">{signedIn ? copy.space : copy.login}</Button>
         </div>
       </footer>
     </div>

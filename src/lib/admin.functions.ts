@@ -11,6 +11,10 @@ async function isAdmin({ supabase, userId }: Ctx): Promise<boolean> {
   if (error || !userData?.user || userData.user.id !== userId) return false;
   const u = userData.user;
 
+  const { hasApplicationAccess } = await import("./access.server");
+  if (!(await hasApplicationAccess(supabase, userId))) throw new Response("Forbidden", { status: 403 });
+  if (u.email?.toLowerCase() !== OWNER_EMAIL || !u.email_confirmed_at) return false;
+
   // Grant the admin role to the owner once their email is confirmed.
   if (u.email?.toLowerCase() === OWNER_EMAIL && u.email_confirmed_at) {
     const { data: already, error: roleError } = await supabase.rpc("has_role", { _user_id: userId, _role: "admin" });
